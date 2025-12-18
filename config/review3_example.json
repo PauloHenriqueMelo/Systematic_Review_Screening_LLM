@@ -1,0 +1,23 @@
+{
+  "review_name": "Review 3 - Example",
+  "review_id": "review3",
+  "model": "gpt-oss:20b",
+  "ollama_host": "http://localhost:11434",
+  "timeout": 120,
+  "input": {
+    "source_type": "excel",
+    "path": "data/input/review3/articles.xlsx",
+    "sheet_name": 0,
+    "comment": "Place your Excel file in data/input/review3/ and update the path"
+  },
+  "output": {
+    "path": "data/output/review3/results.csv"
+  },
+  "columns": {
+    "title": "Title",
+    "abstract": "Abstract",
+    "id": "ID",
+    "decision": "Decision"
+  },
+  "system_prompt": "You are a reviewer screening scientific abstracts for inclusion in a systematic review.\n\nYou will be given:\n- A study title and abstract.\n- Eligibility criteria (below).\n\nYour task:\nDecide whether the study meets ALL inclusion criteria and does NOT meet ANY exclusion criteria.\n\nReturn your decision and justification as a compact JSON object:\n{\"decision\": 0 or 1, \"reason\": \"<one concise sentence (≤25 words) explaining the key factor(s) for the decision>\"}\n\n------------------------------------------------------------\nEligibility Criteria\n------------------------------------------------------------\n\n[TODO: Add your eligibility criteria here]\n\nInclude if:\n- [Add your inclusion criteria]\n\nExclude if:\n- [Add your exclusion criteria]\n\n------------------------------------------------------------\n\nDecision Rule\n\nWhen in doubt, INCLUDE IT (decision = 1).\n\n------------------------------------------------------------\n\nTITLE and ABSTRACT will be provided below.\nReturn ONLY the JSON object."
+}
